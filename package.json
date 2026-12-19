@@ -1,0 +1,34 @@
+{
+  "name": "roundhouse",
+  "version": "1.0.0",
+  "description": "One API for every AI model. Routes requests to Anthropic, OpenAI, Google and any OpenAI-compatible provider, falls back when one fails, caps spend per key, and shows cost by customer, feature and model. You host it.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/roundhouse",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/roundhouse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/roundhouse/issues"
+  },
+  "keywords": [
+    "llm",
+    "ai-gateway",
+    "openai-compatible",
+    "claude",
+    "fallback",
+    "cost-tracking",
+    "self-hosted"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

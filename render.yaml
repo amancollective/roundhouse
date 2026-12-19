@@ -1,0 +1,34 @@
+# Lets "Deploy to Render" set up Roundhouse in a few clicks.
+# Keys, models and spend totals live on a disk, which needs one of Render's
+# paid plans: on the free plan everything would be lost on restart.
+services:
+  - type: web
+    name: roundhouse
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: roundhouse-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ROUNDHOUSE_PASSWORD
+        generateValue: true
+      - key: ROUNDHOUSE_SECRET
+        generateValue: true
+      - key: ROUNDHOUSE_DATA_DIR
+        value: /var/data
+      - key: ROUNDHOUSE_TRUST_PROXY
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ROUNDHOUSE_ALERT_WEBHOOK
+        sync: false

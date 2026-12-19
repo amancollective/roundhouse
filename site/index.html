@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roundhouse: one gateway for every AI model your app calls</title>
+  <meta name="description" content="Point your app at Roundhouse instead of each AI provider. It switches to a backup model when one fails, caps spend per key, and shows what each customer and feature costs. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Roundhouse" class="logo" width="136" height="30">
+    <nav><a href="#how">How it works</a><a href="#install">Install</a><a href="https://github.com/amancollective/roundhouse">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Every AI model your app calls, through one door.</h1>
+      <p>Roundhouse sits between your app and Anthropic, OpenAI and Google. Your app makes one kind of call. Roundhouse sends it to the right model, switches to a backup when a provider is down, stops a key that hits its monthly limit, and shows what each customer and feature costs you.</p>
+      <p class="cta"><a class="btn primary" href="https://github.com/amancollective/roundhouse#install-it">Install it</a><a class="btn" href="#how">How it works</a></p>
+      <img class="shot" src="example.png" alt="The Roundhouse dashboard: this month's AI spend, requests, backups used and failures, then spend by customer and by feature, and a short list of recent requests." width="1200" height="760">
+    </section>
+    <section id="how">
+      <h2>What it does</h2>
+      <ul>
+        <li><b>One way to call every model.</b> Your app speaks the common chat format that most AI libraries already use. Roundhouse turns each call into whatever Anthropic, OpenAI or Google expects, streaming included.</li>
+        <li><b>Backups when a provider fails.</b> Give each model a list of backups. If the first is down, slow or overloaded, Roundhouse tries the next one, and your users never see the error.</li>
+        <li><b>Short names you control.</b> Your code asks for "fast" or "smart". You choose which real model that means on the dashboard, and change it without a deploy.</li>
+        <li><b>Spend you can see and cap.</b> Each key gets a monthly limit and an alert. The dashboard splits the bill by customer, feature, key and model.</li>
+        <li><b>Your keys and your data.</b> Your provider keys stay on your own server. Roundhouse keeps token counts and costs, never what your users wrote.</li>
+      </ul>
+    </section>
+    <section id="install">
+      <h2>Install it</h2>
+      <p>Roundhouse is a small Node app with no dependencies. Run it on Render, with Docker, or on a server you already have, add your provider keys, then change two settings in your app: the address it calls and the key it uses. The <a href="https://github.com/amancollective/roundhouse#install-it">README</a> walks through each step.</p>
+    </section>
+    <section>
+      <h2>Want help?</h2>
+      <p>Roundhouse is made by Aman Dudeja. To get it set up for your product, or your AI costs looked over, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Roundhouse is open source under the MIT licence.</footer>
+</body>
+</html>

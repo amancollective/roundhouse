@@ -1,0 +1,37 @@
+name: Something's broken
+description: Roundhouse isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The /v1 API
+        - Anthropic
+        - OpenAI or an OpenAI-compatible provider
+        - Google Gemini
+        - Fallbacks
+        - Keys and spend limits
+        - Cost tracking and logs
+        - The dashboard
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which provider and model, whether the request streamed, and the status Roundhouse returned. Never paste API keys or prompts with private details. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Node 22 on Render, Docker on a VPS

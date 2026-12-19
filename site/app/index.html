@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Roundhouse</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <img src="../logo.svg" alt="Roundhouse" class="logo" width="136" height="30">
+      <h1>Sign in</h1>
+      <p class="quiet" id="login-lead">Sign in to see spend, keys and models.</p>
+      <label>Password <input type="password" id="login-password" autocomplete="current-password"></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <div id="dash" hidden>
+    <header class="top">
+      <img src="../logo.svg" alt="Roundhouse" class="logo" width="136" height="30">
+      <nav class="tabs" aria-label="Sections">
+        <button type="button" data-tab="overview">Spend</button>
+        <button type="button" data-tab="keys">Keys</button>
+        <button type="button" data-tab="models">Models</button>
+        <button type="button" data-tab="logs">Logs</button>
+      </nav>
+      <button class="btn small" id="logout" type="button" hidden>Sign out</button>
+    </header>
+    <main class="main">
+      <section id="t-overview" class="panel">
+        <h1 id="month-title">This month</h1>
+        <div class="tiles">
+          <div class="tile due"><span class="n" id="o-cost">$0</span><span>spent with providers</span></div>
+          <div class="tile"><span class="n" id="o-requests">0</span><span>requests</span></div>
+          <div class="tile hold"><span class="n" id="o-fallbacks">0</span><span>answered by a fallback</span></div>
+          <div class="tile"><span class="n" id="o-errors">0</span><span>failed</span></div>
+        </div>
+        <div class="split">
+          <div class="card"><h2>By customer</h2><ol class="bars" id="by-customer"></ol></div>
+          <div class="card"><h2>By feature</h2><ol class="bars" id="by-feature"></ol></div>
+          <div class="card"><h2>By model</h2><ol class="bars" id="by-model"></ol></div>
+        </div>
+        <div class="card"><h2>Setup</h2><ul class="checks" id="setup"></ul></div>
+        <div class="card">
+          <h2>Call it from your app</h2>
+          <p class="quiet">Roundhouse speaks the OpenAI chat format, so most AI libraries work by changing the base URL and key.</p>
+          <pre class="code" id="snippet"></pre>
+        </div>
+      </section>
+
+      <section id="t-keys" class="panel" hidden>
+        <div class="row-head"><h1>Keys</h1><button class="btn primary" id="add-key" type="button">Make a key</button></div>
+        <p class="quiet">Give each app, environment or customer its own key, so you can see what each one spends and cap it.</p>
+        <form id="key-form" class="card" hidden novalidate>
+          <h2 id="kf-title">Make a key</h2>
+          <div class="grid2">
+            <label>Name <input name="name" maxlength="80" placeholder="acme-prod"></label>
+            <label>Customer <span class="hint">optional; spend is grouped by it</span><input name="customer" maxlength="80" placeholder="acme"></label>
+            <label>Monthly limit <span class="hint">in dollars; empty for no limit</span><input name="limit" type="number" min="0" step="0.01"></label>
+            <label>Alert at <span class="hint">percent of the limit</span><input name="alertAt" type="number" min="1" max="100" value="80"></label>
+          </div>
+          <label>Only these models <span class="hint">optional, one per line; empty means all</span><textarea name="models" rows="2"></textarea></label>
+          <p id="kf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="kf-cancel">Cancel</button></div>
+        </form>
+        <div class="card new-secret" id="new-secret" hidden>
+          <h2>Your new key</h2>
+          <p class="quiet">Copy it now. Roundhouse keeps only a fingerprint of it, so it can't show it again.</p>
+          <div class="copy-row"><input id="secret" readonly aria-label="New key"><button class="btn primary" id="copy-secret" type="button">Copy</button></div>
+        </div>
+        <div class="card table-wrap"><table class="table"><thead><tr><th>Key</th><th>Customer</th><th class="num">This month</th><th>Limit</th><th>Models</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="keys"></tbody></table></div>
+      </section>
+
+      <section id="t-models" class="panel" hidden>
+        <div class="row-head"><h1>Models</h1><button class="btn primary" id="add-model" type="button">Add a model</button></div>
+        <p class="quiet">A model here is a short name your apps use, pointing to one provider's model, with its price and what to fall back to. Prices are in dollars per million tokens; copy them from each provider's pricing page.</p>
+        <form id="model-form" class="card" hidden novalidate>
+          <h2 id="mf-title">Add a model</h2>
+          <div class="grid2">
+            <label>Name your apps use <input name="alias" maxlength="80" placeholder="fast"></label>
+            <label>Provider <select name="provider" id="mf-provider"></select></label>
+            <label>Provider's model name <input name="model" maxlength="120" placeholder="claude-sonnet-5-5"></label>
+            <label>Fall back to <span class="hint">other names here, in order, comma separated</span><input name="fallbacks" placeholder="cheap, backup"></label>
+            <label>Input price <span class="hint">$ per million tokens</span><input name="priceIn" type="number" min="0" step="0.001"></label>
+            <label>Output price <span class="hint">$ per million tokens</span><input name="priceOut" type="number" min="0" step="0.001"></label>
+          </div>
+          <p id="mf-error" class="error" role="alert" hidden></p>
+          <div class="actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="mf-cancel">Cancel</button><button class="btn danger" type="button" id="mf-delete" hidden>Delete</button></div>
+        </form>
+        <div class="card table-wrap"><table class="table"><thead><tr><th>Name</th><th>Goes to</th><th class="num">Input $/M</th><th class="num">Output $/M</th><th>Falls back to</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="models"></tbody></table></div>
+        <div class="card">
+          <div class="row-head"><h2>Providers</h2><button class="btn small" id="add-provider" type="button">Add a provider</button></div>
+          <p class="quiet">Anthropic, OpenAI and Google are built in. Add any OpenAI-compatible provider (Groq, Mistral, Together, OpenRouter, DeepSeek, Ollama and others) by its base URL. API keys stay in environment variables, never in Roundhouse's files.</p>
+          <form id="provider-form" hidden novalidate>
+            <div class="grid2">
+              <label>ID <input name="id" maxlength="40" placeholder="groq"></label>
+              <label>Kind <select name="kind"><option value="openai">OpenAI-compatible</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option></select></label>
+              <label>Base URL <input name="baseUrl" placeholder="https://api.groq.com/openai/v1"></label>
+              <label>Key setting <span class="hint">the environment variable holding its key</span><input name="keyEnv" placeholder="GROQ_API_KEY"></label>
+            </div>
+            <p id="pf-error" class="error" role="alert" hidden></p>
+            <div class="actions"><button class="btn primary" type="submit">Add provider</button><button class="btn" type="button" id="pf-cancel">Cancel</button></div>
+          </form>
+          <ul class="rows" id="providers"></ul>
+        </div>
+      </section>
+
+      <section id="t-logs" class="panel" hidden>
+        <div class="row-head"><h1>Logs</h1><div class="actions"><label class="check"><input type="checkbox" id="log-toggle"> Keep request logs</label><button class="btn small" id="refresh-logs" type="button">Refresh</button></div></div>
+        <p class="quiet">The newest 200 requests. Logs keep timings, tokens and cost, never what was asked or answered. Spend totals are kept either way.</p>
+        <div class="card table-wrap"><table class="table logs"><thead><tr><th>Time</th><th>Key</th><th>Feature</th><th>Model</th><th>Status</th><th class="num">Time taken</th><th class="num">Tokens in / out</th><th class="num">Cost</th></tr></thead><tbody id="logs"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <p id="toast" class="toast" role="status" hidden></p>
+  <script src="app.js"></script>
+</body>
+</html>
